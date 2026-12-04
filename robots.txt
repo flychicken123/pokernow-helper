@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://flychicken123.github.io/pokernow-helper/sitemap.xml

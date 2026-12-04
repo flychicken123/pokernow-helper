@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PokerNow Helper – free auto-fold &amp; opponent HUD for PokerNow</title>
+<meta name="description" content="Free Chrome extension for PokerNow play-money games: auto-folds hands outside your preflop range, editable 13×13 ranges by position, free checks in the blinds, sound alerts and a plain-English opponent HUD.">
+<link rel="canonical" href="https://flychicken123.github.io/pokernow-helper/">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/icon-128.png">
+<meta name="theme-color" content="#14251f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PokerNow Helper – free auto-fold & opponent HUD for PokerNow">
+<meta property="og:description" content="Fold the junk automatically and see how every opponent plays. Free Chrome extension for PokerNow play-money tables.">
+<meta property="og:url" content="https://flychicken123.github.io/pokernow-helper/">
+<meta property="og:image" content="https://flychicken123.github.io/pokernow-helper/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PokerNow Helper",
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Chrome",
+  "description": "Chrome extension for PokerNow play-money tables: automatic preflop folds outside your range, editable ranges by position, free checks in the blinds, sound alerts and an opponent HUD.",
+  "url": "https://flychicken123.github.io/pokernow-helper/",
+  "downloadUrl": "https://chromewebstore.google.com/detail/ciifabcbbgldonccgicodaiejkcgpghg",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Can PokerNow fold for me automatically?", "acceptedAnswer": { "@type": "Answer", "text": "PokerNow itself has no auto-fold range. PokerNow Helper adds one: when it is your turn before the flop and your hand is outside the range you set for your position, it presses Fold for you after a short random delay." } },
+    { "@type": "Question", "name": "Does it play the hand for me?", "acceptedAnswer": { "@type": "Answer", "text": "No. It only folds before the flop on your own turn, and checks weak hands in the blinds when checking is free. Every hand you keep, every bet and everything after the flop is your decision." } },
+    { "@type": "Question", "name": "Does it work at any blind level?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It works on standard No-Limit Hold'em tables at any blind level, with 3 to 10 players. Heads-up hands are left to you." } },
+    { "@type": "Question", "name": "Is it free? Does it collect data?", "acceptedAnswer": { "@type": "Answer", "text": "It is free, needs no account and has no ads or analytics. Your ranges and the opponent statistics stay in your own browser and are never sent anywhere." } },
+    { "@type": "Question", "name": "Can I use it for real-money poker?", "acceptedAnswer": { "@type": "Answer", "text": "No. PokerNow Helper is made for play-money games with no cash, prizes or redeemable value." } }
+  ]
+}
+</script>
+<style>
+:root{color-scheme:dark;--bg:#14251f;--panel:#1b3128;--line:#2c4a3b;--text:#eef5f0;--soft:#b8cbbf;--green:#2f8f5d;--mint:#92efb5;--gold:#f7c948;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text)}
+a{color:var(--mint)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header.top{display:flex;align-items:center;gap:10px;padding:14px 0}
+header.top img{width:32px;height:32px;border-radius:7px}
+header.top b{font-size:17px}
+.hero{padding:28px 0 8px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:0 0 12px;letter-spacing:-.01em}
+.lead{color:var(--soft);font-size:18px;max-width:640px;margin:0 0 20px}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--mint);color:#10261b;font-weight:700;padding:12px 20px;border-radius:8px;text-decoration:none}
+.cta:hover{background:#b3f5cb}
+.sub{color:var(--soft);font-size:14px;margin:10px 0 0}
+.shot{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);margin:24px 0 0}
+.video{position:relative;aspect-ratio:16/9;margin:40px 0 0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000}
+.video button{all:unset;cursor:pointer;position:absolute;inset:0}
+.video button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.video button span{position:absolute;right:16px;bottom:16px;width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.7);display:grid;place-items:center}
+.video button:hover span,.video button:focus-visible span{background:#c4302b}
+.video button span::before{content:"";margin-left:6px;border-style:solid;border-width:14px 0 14px 24px;border-color:transparent transparent transparent #fff}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+section.feature{display:grid;gap:20px;align-items:center;padding:44px 0 0}
+section.feature img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+section.feature img.tall{max-width:300px;justify-self:center}
+h2{font-size:clamp(22px,3.4vw,28px);line-height:1.25;margin:0 0 10px}
+section p{color:var(--soft);margin:0 0 10px}
+ul.ticks{list-style:none;padding:0;margin:0}
+ul.ticks li{padding-left:22px;position:relative;margin:6px 0;color:var(--soft)}
+ul.ticks li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:10px;border-radius:2px;background:var(--green)}
+.faq{padding:48px 0 0}
+details{border-top:1px solid var(--line);padding:12px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--soft);margin:8px 0 0}
+.end{padding:44px 0 8px;text-align:center}
+footer{color:var(--soft);font-size:13px;padding:28px 0 36px;border-top:1px solid var(--line);margin-top:40px}
+footer a{color:var(--soft)}
+@media (min-width:760px){
+  section.feature{grid-template-columns:1fr 1fr;gap:40px}
+  section.feature.flip > :first-child{order:2}
+  section.feature img.narrow{max-width:420px;justify-self:center}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><img src="img/icon-128.png" alt="" width="32" height="32"><b>PokerNow Helper</b></header>
+
+  <section class="hero">
+    <h1>Stop folding 7-2 by hand on PokerNow</h1>
+    <p class="lead">PokerNow Helper is a free Chrome extension for PokerNow play-money games. It folds the hands outside your preflop range and shows how every opponent plays, so you can pay attention to the hands that matter.</p>
+    <a class="cta" href="https://chromewebstore.google.com/detail/ciifabcbbgldonccgicodaiejkcgpghg">Add to Chrome – it's free</a>
+    <p class="sub">No account · no ads · no tracking · English, 简体中文, 繁體中文, Español</p>
+    <img class="shot" src="img/table.webp" width="1600" height="1000" alt="A PokerNow table with the PokerNow Helper panel open and a habit label under every player, such as 'Loose caller In 45% Raise 19% 157 hands'">
+  </section>
+
+  <div class="video" id="video">
+    <button type="button" aria-label="Play the 40-second demo video">
+      <img src="img/og.jpg" alt="" width="1280" height="720" loading="lazy"><span></span>
+    </button>
+  </div>
+
+  <section class="feature">
+    <div>
+      <h2>Junk hands fold themselves</h2>
+      <p>Set the hands you want to play. When the action reaches you before the flop with a hand outside that range, PokerNow Helper presses Fold after a random 0.5–1 second pause, and checks the live table once more first.</p>
+      <p>In the small and big blind it checks weak hands instead whenever checking is free.</p>
+    </div>
+    <img src="img/autofold.webp" width="900" height="527" loading="lazy" alt="Your turn facing a raise with 7-2 offsuit; the range grid shows 72o outside the range, so it is folded">
+  </section>
+
+  <section class="feature flip">
+    <div>
+      <h2>Read every opponent at a glance</h2>
+      <p>A small label under each seat shows how that player plays before the flop, in plain words:</p>
+      <ul class="ticks">
+        <li><b>Loose / Tight</b> – plays many hands, or few</li>
+        <li><b>caller / raiser</b> – mostly calls, or often raises</li>
+        <li><b>In 45%</b> – hands entered before the flop</li>
+        <li><b>Raise 19%</b> – hands raised before the flop</li>
+      </ul>
+      <p>Counts build up while you play and stay in your browser.</p>
+    </div>
+    <img class="tall" src="img/hud.webp" width="490" height="670" loading="lazy" alt="Three seats with habit labels: Tight raiser, Watching, Tight raiser, with entry and raise percentages">
+  </section>
+
+  <section class="feature">
+    <div>
+      <h2>Your ranges, your rules</h2>
+      <p>Paint the hands you keep on a 13×13 grid, separately for early, middle-and-blind and late position. Changes apply to open tables right away, and one click restores the defaults.</p>
+    </div>
+    <img class="narrow" src="img/ranges.webp" width="584" height="672" loading="lazy" alt="The 13 by 13 range grid for early position, with the kept hands in green">
+  </section>
+
+  <section class="feature flip">
+    <div>
+      <h2>You stay in control</h2>
+      <ul class="ticks">
+        <li>Every table starts paused. Switch it on when you're ready.</li>
+        <li>It only acts before the flop, on your own turn. Every other decision is yours.</li>
+        <li>A sound and a jump back to the table when you're dealt a hand you keep.</li>
+        <li>Any blind level, tables of 3 to 10 players.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>What it never does</h2>
+      <ul class="ticks">
+        <li>It never calls, bets or raises for you.</li>
+        <li>It never acts after the flop or in heads-up hands.</li>
+        <li>It never sends your cards, names or statistics anywhere.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="faq">
+    <h2 id="faq">Questions</h2>
+    <details><summary>Can PokerNow fold for me automatically?</summary><p>PokerNow itself has no auto-fold range. PokerNow Helper adds one: when it is your turn before the flop and your hand is outside the range you set for your position, it presses Fold for you after a short random delay.</p></details>
+    <details><summary>Does it play the hand for me?</summary><p>No. It only folds before the flop on your own turn, and checks weak hands in the blinds when checking is free. Every hand you keep, every bet and everything after the flop is your decision.</p></details>
+    <details><summary>Does it work at any blind level?</summary><p>Yes. It works on standard No-Limit Hold'em tables at any blind level, with 3 to 10 players. Heads-up hands are left to you.</p></details>
+    <details><summary>Is it free? Does it collect data?</summary><p>It is free, needs no account and has no ads or analytics. Your ranges and the opponent statistics stay in your own browser and are never sent anywhere. See the <a href="https://flychicken123.github.io/preflop-assistant-privacy/">privacy policy</a>.</p></details>
+    <details><summary>Can I use it for real-money poker?</summary><p>No. PokerNow Helper is made for play-money games with no cash, prizes or redeemable value.</p></details>
+  </section>
+
+  <section class="end">
+    <h2>Try it at your next home game</h2>
+    <a class="cta" href="https://chromewebstore.google.com/detail/ciifabcbbgldonccgicodaiejkcgpghg">Add to Chrome – it's free</a>
+  </section>
+
+  <footer>
+    For play-money games only. Independently developed; not affiliated with Poker Now. ·
+    <a href="https://flychicken123.github.io/preflop-assistant-privacy/">Privacy policy</a> ·
+    <a href="https://youtu.be/Js50-AgLw-o">Demo video on YouTube</a>
+  </footer>
+</div>
+<script>
+document.querySelector('#video button').addEventListener('click', function () {
+  var frame = document.createElement('iframe');
+  frame.src = 'https://www.youtube-nocookie.com/embed/Js50-AgLw-o?autoplay=1&rel=0';
+  frame.title = 'PokerNow Helper demo';
+  frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+  frame.allowFullscreen = true;
+  this.replaceWith(frame);
+});
+</script>
+</body>
+</html>
